@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --red: #CC0000;
+  --red-dark: #990000;
+  --red-light: #FF3333;
+  --red-glow: rgba(204, 0, 0, 0.3);
+  --black: #0A0A0A;
+  --dark: #111111;
+  --dark2: #1A1A1A;
+  --dark3: #242424;
+  --surface: #1E1E1E;
+  --border: rgba(255,255,255,0.08);
+  --border-red: rgba(204,0,0,0.4);
+  --text: #F0F0F0;
+  --text-muted: #888888;
+  --text-dim: #555555;
+  --green: #00CC66;
+  --yellow: #FFAA00;
+  --blue: #0088FF;
+  --white: #FFFFFF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background: var(--black);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--red-dark); border-radius: 3px; }
+
+/* Leaflet map override */
+.leaflet-container {
+  background: #1a1a1a;
+  font-family: 'Inter', sans-serif;
+}
+
+.leaflet-tile { filter: brightness(0.7) saturate(0.6) hue-rotate(180deg); }
+
+/* Bus marker */
+.bus-marker-icon {
+  background: var(--red);
+  border: 2px solid white;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 8px rgba(204,0,0,0.5);
+}
+
+.bus-marker-label {
+  transform: rotate(45deg);
+  font-size: 9px;
+  font-weight: 700;
+  color: white;
+  text-align: center;
+  line-height: 1;
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
+}
+
+.animate-slide-up { animation: slideUp 0.4s ease forwards; }
+.animate-fade-in { animation: fadeIn 0.3s ease forwards; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--dark3) 0px, var(--surface) 40px, var(--dark3) 80px);
+  background-size: 200px;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 4px;
+}
+
+/* Utility */
+.text-red { color: var(--red); }
+.text-muted { color: var(--text-muted); }
+.text-green { color: var(--green); }
+.text-yellow { color: var(--yellow); }
+.bg-red { background: var(--red); }
+
+/* Leaflet popup dark theme */
+.leaflet-popup-content-wrapper {
+  background: var(--dark2);
+  color: var(--text);
+  border: 1px solid var(--border-red);
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+.leaflet-popup-tip { background: var(--dark2); }
+.leaflet-popup-content { margin: 12px; }
